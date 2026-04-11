@@ -4,21 +4,22 @@ import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import { motion } from "framer-motion";
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import Header from "./components/Header";
 
 
 const COLORS = ["#22c55e", "#ef4444"];
 
 const attacks = [
-  { q: "Multiple SSH login failures detected.", sev: "Critical", ans: "Use Fail2Ban", exp: "Brute force attack. Fail2Ban blocks repeated login attempts.", opts: ["Ignore", "Use Fail2Ban", "Restart", "Share creds"] },
-  { q: "Website flooded with traffic.", sev: "Critical", ans: "Use DDoS protection", exp: "DDoS attack. Protection filters malicious traffic.", opts: ["Ignore", "Use DDoS protection", "Shutdown DB", "Delete logs"] },
+  { q: "Multiple SSH login failures detected.", sev: "Critical", ans: "Use Fail2Ban", exp: "Brute force attack. Fail2Ban blocks repeated login attempts.", opts: ["Use Fail2Ban", "Use DDoS protection", "Restart", "Share creds"] },
+  { q: "Website flooded with traffic.", sev: "Critical", ans: "Use DDoS protection", exp: "DDoS attack. Protection filters malicious traffic.", opts: ["Install antivirus", "Fail2Ban", "Shutdown DB", "Use DDoS protection"] },
   { q: "User installed fake software.", sev: "Medium", ans: "Install antivirus", exp: "Trojan infection. Antivirus removes malicious files.", opts: ["Ignore", "Install antivirus", "Open more files", "Disable firewall"] },
-  { q: "Sensitive data over HTTP.", sev: "Medium", ans: "Use HTTPS", exp: "Data is unencrypted. HTTPS secures communication.", opts: ["Ignore", "Use HTTPS", "Clear cache", "Restart"] },
+  { q: "Sensitive data over HTTP.", sev: "Medium", ans: "Use HTTPS", exp: "Data is unencrypted. HTTPS secures communication.", opts: ["Use firewall", "Use HTTPS", "Enable MFA", "Strong passwords"] },
   { q: "Database port exposed.", sev: "Critical", ans: "Use firewall", exp: "Open port risk. Firewall blocks unauthorized access.", opts: ["Ignore", "Use firewall", "Open ports", "Share access"] },
-  { q: "Phishing email detected.", sev: "Medium", ans: "Enable MFA", exp: "Phishing steals credentials. MFA adds protection.", opts: ["Ignore", "Enable MFA", "Share password", "Delete OS"] },
+  { q: "Phishing email detected.", sev: "Medium", ans: "Enable MFA", exp: "Phishing steals credentials. MFA adds protection.", opts: ["Disconnect network", "Enable MFA", "Share password", "Use SIEM"] },
   { q: "Malware spreading in network.", sev: "Critical", ans: "Disconnect network", exp: "Worm spreading. Isolation stops infection.", opts: ["Ignore", "Disconnect network", "Add users", "Shutdown"] },
-  { q: "Suspicious logs detected.", sev: "Medium", ans: "Use SIEM", exp: "Logs show anomaly. SIEM helps analyze threats.", opts: ["Ignore", "Use SIEM", "Delete logs", "Restart"] },
-  { q: "Brute force attack ongoing.", sev: "Critical", ans: "Strong passwords", exp: "Weak credentials exploited. Strong passwords reduce risk.", opts: ["Ignore", "Strong passwords", "Share creds", "Shutdown"] },
-  { q: "SQL injection attempt.", sev: "Critical", ans: "Use WAF", exp: "Web attack. WAF filters malicious input.", opts: ["Ignore", "Use WAF", "Delete DB", "Restart"] },
+  { q: "Suspicious logs detected.", sev: "Medium", ans: "Use SIEM", exp: "Logs show anomaly. SIEM helps analyze threats.", opts: ["Use SIEM", "Ignore", "Delete logs", "Restart"] },
+  { q: "Brute force attack ongoing.", sev: "Critical", ans: "Strong passwords", exp: "Weak credentials exploited. Strong passwords reduce risk.", opts: ["Ignore", "Strong passwords", "Share creds", "Use WAF"] },
+  { q: "SQL injection attempt.", sev: "Critical", ans: "Use WAF", exp: "Web attack. WAF filters malicious input.", opts: ["Use Fail2Ban", "Use WAF", "Delete DB", "Shutdown DB"] },
 ];
 
 export default function App() {
@@ -77,13 +78,14 @@ export default function App() {
 
   if (!started) {
     return (
-      <div className="p-6 bg-gray-900 min-h-screen text-white">
+      <div className="p-6 bg-black min-h-screen text-green-400 font-mono">
+        <Header />
         <motion.div
-  initial={{ opacity: 0, y: 30 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.4 }}
->
-  <Card className="bg-gray-800 border border-green-500 shadow-green-500/20 shadow-lg">
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="bg-black border border-green-500 shadow-[0_0_15px_#22c55e]">
           <CardContent className="space-y-4">
             <h1 className="text-xl font-bold">SOC Dashboard Login</h1>
             <Input placeholder="Learner Name" onChange={(e) => setName(e.target.value)} />
@@ -98,29 +100,43 @@ export default function App() {
 
   if (done) {
     return (
-      <div className="p-6 bg-gray-900 min-h-screen text-white grid grid-cols-2 gap-4">
-        <Card className="bg-gray-800"><CardContent>
+      <div className="p-6 bg-black min-h-screen text-green-400 font-mono">
+        <Header />
+
+        <div className="grid grid-cols-2 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="bg-gray-800 border border-green-500 shadow-green-500/20 shadow-lg"><CardContent>
           <h2 className="font-bold">Final Report</h2>
           <p>{name}</p>
           <p>{handle}</p>
           <p>Score: {score}/10</p>
           <p>Rating: {rating}</p>
-        </CardContent></Card>
+        </CardContent></Card></motion.div>
 
-        <Card className="bg-gray-800"><CardContent>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="bg-gray-800 border border-green-500 shadow-green-500/20 shadow-lg"><CardContent>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart><Pie data={pieData} dataKey="value" outerRadius={80}>
               {pieData.map((_, idx) => <Cell key={idx} fill={COLORS[idx]} />)}
             </Pie>
             </PieChart>
           </ResponsiveContainer>
-        </CardContent></Card>
+        </CardContent></Card></motion.div>
 
         <Card className="col-span-2 bg-gray-800"><CardContent>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={barData}><XAxis dataKey="name" /><YAxis /><Tooltip /><Bar dataKey="value" /></BarChart>
           </ResponsiveContainer>
         </CardContent></Card>
+        </div>
       </div>
     );
   }
@@ -128,9 +144,16 @@ export default function App() {
   const sevColor = attacks[i].sev === "Critical" ? "text-red-500" : "text-yellow-400";
 
   return (
-    <div className="p-6 bg-gray-900 min-h-screen text-white grid grid-cols-3 gap-4">
-      <div className="col-span-2">
-        <Card className="bg-gray-800">
+    <div className="p-6 min-h-screen text-green-400 bg-black font-mono">
+      <Header />
+
+      <div className="grid grid-cols-3 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="bg-black border border-green-500 shadow-[0_0_15px_#22c55e]">
           <CardContent>
             <h2 className="font-bold">SOC Alert {i + 1}/10</h2>
             <p className={sevColor}>Severity: {attacks[i].sev}</p>
@@ -139,26 +162,46 @@ export default function App() {
 
             <div className="grid grid-cols-2 gap-2 mt-3">
               {attacks[i].opts.map((o, idx) => (
-                <Button key={idx} onClick={() => handleAnswer(o)}>{o}</Button>
+                <motion.div
+                  key={idx}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button onClick={() => handleAnswer(o)}>
+                    {o}
+                  </Button>
+                </motion.div>
               ))}
             </div>
           </CardContent>
         </Card>
+        </motion.div>
       </div>
 
       <div>
-        <Card className="bg-gray-800">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="bg-black border border-green-500 shadow-[0_0_15px_#22c55e]">
           <CardContent>
             <h3 className="font-bold">Live Logs</h3>
             <div className="h-64 overflow-auto text-sm mt-2 space-y-1">
               {logs.map((l, idx) => (
-                <div key={idx} className={l.sev === "Critical" ? "text-red-500" : "text-yellow-400"}>
+                <div
+                  key={idx}
+                  className={`font-mono text-xs ${
+                    l.sev === "Critical" ? "text-red-500" : "text-yellow-400"
+                  }`}
+                >
                   [{l.sev}] {l.msg} → {l.choice} {l.result}
                 </div>
               ))}
             </div>
           </CardContent>
         </Card>
+        </motion.div>
       </div>
 
       {showExp && (
